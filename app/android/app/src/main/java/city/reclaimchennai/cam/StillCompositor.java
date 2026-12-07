@@ -78,7 +78,8 @@ final class StillCompositor {
      */
     static Result run(Context ctx, File still, List<Band> bands, boolean mirror,
                       byte[] exifApp1, int quality, int thumbEdge,
-                      String galleryName, long takenAt) throws IOException {
+                      String galleryName, long takenAt, String originalName,
+                      boolean hideTime) throws IOException {
         Result res = new Result();
         long t0 = System.nanoTime();
 
@@ -128,6 +129,19 @@ final class StillCompositor {
         write(res.finalFile, bytes);
         write(res.thumbFile, thumb.toByteArray());
         if (galleryName != null) res.galleryUri = saveToGallery(ctx, bytes, galleryName, takenAt);
+        // Settings → "Also save the original": the camera's own file,
+        // without the card, copied byte for byte (no decode or re-encode),
+        // in a folder of its own so a gallery restore never takes it for
+        // the stamped photo. A failure here never costs the photo.
+        if (originalName != null) {
+            try {
+                if (hideTime) clearTimes(still);
+                byte[] raw = java.nio.file.Files.readAllBytes(still.toPath());
+                saveToGallery(ctx, raw, originalName, takenAt, "GPS Camera/Originals");
+            } catch (Exception e) {
+                android.util.Log.w("NativeCamera", "original not saved", e);
+            }
+        }
         long t4 = System.nanoTime();
 
         res.decodeMs = (t1 - t0) / 1_000_000L;
@@ -205,13 +219,36 @@ final class StillCompositor {
 
     /** Straight into DCIM/GPS Camera, where the share sheets of WhatsApp,
      *  Telegram and X look for recent photos. */
+    /**
+     * Settings → "Show the time" off: the camera's own time tags out of
+     * its file before that file is kept as the original. The stamped photo
+     * never carries them; its EXIF is the page's, written without a time.
+     */
+    static void clearTimes(File jpeg) throws IOException {
+        ExifInterface e = new ExifInterface(jpeg.getAbsolutePath());
+        String[] tags = {
+            ExifInterface.TAG_DATETIME, ExifInterface.TAG_DATETIME_ORIGINAL,
+            ExifInterface.TAG_DATETIME_DIGITIZED, ExifInterface.TAG_SUBSEC_TIME,
+            ExifInterface.TAG_SUBSEC_TIME_ORIGINAL, ExifInterface.TAG_SUBSEC_TIME_DIGITIZED,
+            ExifInterface.TAG_OFFSET_TIME, ExifInterface.TAG_OFFSET_TIME_ORIGINAL,
+            ExifInterface.TAG_OFFSET_TIME_DIGITIZED, ExifInterface.TAG_GPS_TIMESTAMP,
+            ExifInterface.TAG_GPS_DATESTAMP,
+        };
+        for (String t : tags) e.setAttribute(t, null);
+        e.saveAttributes();
+    }
+
     static Uri saveToGallery(Context ctx, byte[] bytes, String name, long takenAt) throws IOException {
+        return saveToGallery(ctx, bytes, name, takenAt, "GPS Camera");
+    }
+
+    static Uri saveToGallery(Context ctx, byte[] bytes, String name, long takenAt, String folder) throws IOException {
         if (Build.VERSION.SDK_INT >= 29) {
             ContentResolver cr = ctx.getContentResolver();
             ContentValues v = new ContentValues();
             v.put(MediaStore.MediaColumns.DISPLAY_NAME, name);
             v.put(MediaStore.MediaColumns.MIME_TYPE, "image/jpeg");
-            v.put(MediaStore.MediaColumns.RELATIVE_PATH, Environment.DIRECTORY_DCIM + "/GPS Camera");
+            v.put(MediaStore.MediaColumns.RELATIVE_PATH, Environment.DIRECTORY_DCIM + "/" + folder);
             v.put(MediaStore.Images.Media.DATE_TAKEN, takenAt);
             v.put(MediaStore.MediaColumns.IS_PENDING, 1);
             Uri uri = cr.insert(MediaStore.Images.Media.EXTERNAL_CONTENT_URI, v);
@@ -228,7 +265,7 @@ final class StillCompositor {
             cr.update(uri, done, null, null);
             return uri;
         }
-        File dir = new File(Environment.getExternalStoragePublicDirectory(Environment.DIRECTORY_DCIM), "GPS Camera");
+        File dir = new File(Environment.getExternalStoragePublicDirectory(Environment.DIRECTORY_DCIM), folder);
         if (!dir.exists() && !dir.mkdirs()) throw new IOException("mkdir failed");
         File f = new File(dir, name);
         write(f, bytes);

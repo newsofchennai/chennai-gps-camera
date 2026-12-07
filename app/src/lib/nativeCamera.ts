@@ -133,7 +133,13 @@ interface NativeCameraPlugin {
   /** the card drawn into every recorded frame: upright strips for a
    *  frame of width x height */
   setOverlay?(opts: { bands: OverlayBand[]; width: number; height: number }): Promise<void>;
-  startRecording?(opts: { rotation: number; lat?: number; lng?: number }): Promise<{
+  startRecording?(opts: {
+    rotation: number;
+    lat?: number;
+    lng?: number;
+    /** clear the MP4 header's times, and keep the time out of a fallback name (v1.58+) */
+    hideTime?: boolean;
+  }): Promise<{
     ok: boolean;
     audio: boolean;
     startedAt: number;
@@ -153,6 +159,9 @@ interface NativeCameraPlugin {
     ms: number;
     /** waited before the camera was asked (UI thread, lens change) */
     waitMs?: number;
+    /** from asking the camera to the sensor starting the photo: the
+     *  shutter lag itself (v1.54.1+) */
+    startMs?: number;
     zsl: boolean;
     /** upright size of the JPEG (v1.50+) */
     width?: number;
@@ -167,6 +176,10 @@ interface NativeCameraPlugin {
     quality?: number;
     galleryName?: string;
     takenAt?: number;
+    /** also save the camera's own file, without the card (v1.57+) */
+    originalName?: string;
+    /** take the camera's time tags out of that original (v1.58+) */
+    hideTime?: boolean;
   }): Promise<NativeComposite>;
   /** rear cameras and their lens factors, read without opening any */
   lensTable(): Promise<{ cameras: NativeCameraEntry[] }>;

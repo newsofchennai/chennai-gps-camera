@@ -8,6 +8,8 @@ export interface Fix {
   accuracy?: number; // metres
   altitude?: number | null; // metres
   heading?: number | null; // degrees, from GPS velocity
+  /** metres per second, from GPS velocity; null when the source has none */
+  speed?: number | null;
   timestamp: number;
 }
 
@@ -135,6 +137,16 @@ export interface WatermarkData {
   /** The address (and title) were chosen by the photographer for this
    *  spot rather than looked up (geo/addressPins.ts) — said on the card. */
   addressChosen?: boolean;
+  /**
+   * The photo was taken before the phone had a fix, and placed by the
+   * first good fix after it (lateFix.ts): this many seconds later. Said
+   * on the card; the fix's accuracy already counts how far the phone
+   * could have gone in that time.
+   */
+  fixAfterS?: number;
+  /** No fix good enough to place the photo came in time: the card says
+   *  so instead of "acquiring". */
+  noFix?: boolean;
 }
 
 // ---- Profile --------------------------------------------------------
@@ -166,6 +178,12 @@ export interface PhotoRecord {
   config: WatermarkConfig; // config used at capture, for re-composite
   backfill: BackfillStatus;
   hasRaw: boolean; // un-watermarked original retained for backfill
+  /** taken without a fix good enough to name a ward: waiting for the
+   *  first one after it (lateFix.ts) */
+  awaitingFix?: boolean;
+  /** the retained raw frame is the front camera's, unmirrored: mirror it
+   *  when the card is drawn again, as the first finish did */
+  rawMirror?: boolean;
   /** device-download state: "queued" = waiting for the watermark info to
    *  finish (backfill) before the file is saved to the device */
   download?: "queued" | "done";
@@ -285,12 +303,19 @@ export interface AppSettings {
    */
   cameraEngine: "phone" | "browser";
   mirrorFrontPhoto: boolean;
+  /** Android app: also save the camera's own photo, without the card, in
+   *  DCIM/GPS Camera/Originals. Off by default (extra storage). */
+  saveOriginals?: boolean;
   /** Auto-download each captured photo to the device (Downloads folder
    *  on the web build; gallery apps index it). */
   autoSaveToDevice: boolean;
   /** UI theme; "system" follows prefers-color-scheme. */
   appTheme: AppTheme;
   dateFormat: DateFormat;
+  /** The date without the time, on the card and in everything the file
+   *  carries (its name, its EXIF, a video's MP4 header) — for photos
+   *  where the time of a visit could identify a petitioner. */
+  hideTime?: boolean;
   /** EXPERIMENTAL: on-device face blur in the live viewfinder; burns into
    *  photos at capture, pre-arms auto-blur for video exports. */
   liveFaceBlur: boolean;

@@ -58,7 +58,9 @@ export class NativeEngine {
   /** last measured capture time, for Diagnostics */
   lastCaptureMs: number | null = null;
   /** The slowest photo this session, for the camera report. */
-  slowestCapture: { ms: number; waitMs: number; at: number } | null = null;
+  slowestCapture: { ms: number; waitMs: number; startMs?: number; at: number } | null = null;
+  /** press to the sensor starting the photo, the slowest this session */
+  slowestLag: { waitMs: number; startMs: number; zsl: boolean; at: number } | null = null;
   private handles: Handle[] = [];
   private lastPoint: { x: number; y: number } | null = null;
   private lastRect = "";
@@ -97,10 +99,19 @@ export class NativeEngine {
     await nativeCamera()?.setOverlay?.({ bands, width, height });
   }
 
-  async startRecording(rotation: number, at?: { lat: number; lng: number } | null) {
+  async startRecording(
+    rotation: number,
+    at?: { lat: number; lng: number } | null,
+    hideTime = false
+  ) {
     const p = nativeCamera();
     if (!p?.startRecording) throw new Error("native recording unavailable");
-    return p.startRecording({ rotation, lat: at?.lat, lng: at?.lng });
+    return p.startRecording({
+      rotation,
+      lat: at?.lat,
+      lng: at?.lng,
+      hideTime,
+    });
   }
 
   async stopRecording(galleryName?: string): Promise<NativeRecorded> {
@@ -343,7 +354,13 @@ export class NativeEngine {
       this.lastCaptureMs = r.ms;
       const total = (r.ms ?? 0) + (r.waitMs ?? 0);
       if (!this.slowestCapture || total > this.slowestCapture.ms + this.slowestCapture.waitMs) {
-        this.slowestCapture = { ms: r.ms ?? 0, waitMs: r.waitMs ?? 0, at: Date.now() };
+        this.slowestCapture = { ms: r.ms ?? 0, waitMs: r.waitMs ?? 0, startMs: r.startMs, at: Date.now() };
+      }
+      if (r.startMs != null) {
+        const lag = (r.waitMs ?? 0) + r.startMs;
+        if (!this.slowestLag || lag > this.slowestLag.waitMs + this.slowestLag.startMs) {
+          this.slowestLag = { waitMs: r.waitMs ?? 0, startMs: r.startMs, zsl: r.zsl, at: Date.now() };
+        }
       }
       return { path: r.path, width: r.width, height: r.height };
     } finally {

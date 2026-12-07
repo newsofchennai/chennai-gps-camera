@@ -46,8 +46,17 @@ interface Entry {
  *
  * v8: on a mapped road, the card names that road (geo/streetLine.ts);
  * v7 entries hold a corner building's cross street.
+ *
+ * v9: main roads count as under the photo further from their centreline
+ * (roads.ts REACH_M); a v8 entry beside one holds a far-off building.
+ *
+ * v10: Google names the street, the road map picks which of its answers
+ * is on the road the photo was taken on (geo/streetLine.ts).
+ *
+ * v11: the other nine cities and Tamil Nadu have road maps too; a v10
+ * entry there holds Google's nearest building as given.
  */
-const KEY = "geocache-v8";
+const KEY = "geocache-v11";
 /**
  * ~11 m at 4 decimal places.
  *

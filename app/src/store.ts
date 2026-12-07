@@ -167,6 +167,7 @@ export const DEFAULT_SETTINGS: AppSettings = {
   // phones and differently framed photos. Opt-in until it matches.
   cameraEngine: "phone",
   mirrorFrontPhoto: false,
+  saveOriginals: false,
   // Off by default for INSTALLED web apps: saving is a browser download,
   // and Chrome shows a banner for every one — after every photo. In a
   // plain browser tab it stays on, where that feedback is expected and the
@@ -174,6 +175,7 @@ export const DEFAULT_SETTINGS: AppSettings = {
   autoSaveToDevice: !isInstalledApp() || isNativeApp(),
   appTheme: "system",
   dateFormat: "DD/MM/YYYY",
+  hideTime: false,
   liveFaceBlur: false,
   dbCalibration: 0,
   googleApiKey: "",

@@ -15,8 +15,8 @@ android {
         applicationId "city.reclaimchennai.cam"
         minSdkVersion rootProject.ext.minSdkVersion
         targetSdkVersion rootProject.ext.targetSdkVersion
-        versionCode 134
-        versionName "1.52.0"
+        versionCode 144
+        versionName "1.60.0"
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
         aaptOptions {
              // Files and dirs to omit from the packaged assets dir, modified to accommodate modern web apps.
@@ -38,8 +38,13 @@ android {
     }
     buildTypes {
         release {
-            minifyEnabled false
-            proguardFiles getDefaultProguardFile('proguard-android.txt'), 'proguard-rules.pro'
+            // R8: shrinks, optimises and obfuscates the Java/Kotlin code
+            // (Play Console flags release builds without it). Capacitor,
+            // CameraX and Play's update library ship their own keep rules;
+            // proguard-rules.pro adds ours. The mapping file goes into the
+            // AAB, so Play's crash reports stay readable.
+            minifyEnabled true
+            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
             if (keystorePropsFile.exists()) {
                 signingConfig signingConfigs.release
             }
@@ -78,6 +83,10 @@ dependencies {
     implementation "androidx.camera:camera-effects:$camerax"
     // GPS and description tags on stills stamped natively
     implementation "androidx.exifinterface:exifinterface:1.4.2"
+    // Play's in-app updates: an update offered and installed without
+    // leaving the app, for copies installed from Google Play (Play Core
+    // SDK, Google's terms; not used for copies from the website)
+    implementation "com.google.android.play:app-update:2.1.0"
 }
 
 apply from: 'capacitor.build.gradle'

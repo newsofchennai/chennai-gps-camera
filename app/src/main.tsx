@@ -18,6 +18,8 @@ import { nativeAudioFocus } from "./lib/native";
 import { startLocation, startCompass } from "./lib/location";
 import { startLiveAddress } from "./lib/liveAddress";
 import { initBackfill } from "./lib/backfill";
+import { initLateFix } from "./lib/lateFix";
+import { initUpdateCheck } from "./lib/update";
 import { initDownloadQueue } from "./lib/downloadQueue";
 import { warmGeodata } from "./lib/geo/geodata";
 import { loadAddressPins } from "./lib/geo/addressPins";
@@ -37,7 +39,7 @@ import { isNativeApp } from "./lib/native";
 // after boot (the "flicker"): grants arriving into that mid-teardown page
 // were the last first-run crash, and the post-reload boot was the gate
 // screen appearing twice. Also unregister any SW left by older versions.
-console.info(`Chennai GPS Camera build ${__BUILD_TS__}`);
+console.info(`GPS Cam build ${__BUILD_TS__}`);
 if (isNativeApp()) {
   void navigator.serviceWorker
     ?.getRegistrations?.()
@@ -116,6 +118,8 @@ void hydrateSettings().then(() => {
   startCompass();
   startLiveAddress();
   initBackfill();
+  initLateFix();
+  initUpdateCheck();
   initDownloadQueue();
 });
 warmGeodata();

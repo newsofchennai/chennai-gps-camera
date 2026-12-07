@@ -5,7 +5,7 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "tsc -b && vite build",
+    "build": "tsc -b && node scripts/write-latest.mjs && vite build",
     "lint": "oxlint",
     "preview": "vite preview",
     "geodata": "node scripts/build-packs.mjs",
@@ -28,7 +28,9 @@
     "check:native-camera": "node scripts/check-native-camera.mjs",
     "check:address-chooser": "node scripts/check-address-chooser.mjs",
     "check:map": "node scripts/check-map.mjs",
-    "check:fresh-place": "node scripts/check-fresh-place.mjs"
+    "check:fresh-place": "node scripts/check-fresh-place.mjs",
+    "check:date-only": "node scripts/check-date-only.mjs",
+    "check:delhi": "node scripts/check-delhi.mjs"
   },
   "dependencies": {
     "@capacitor/android": "^8.4.2",

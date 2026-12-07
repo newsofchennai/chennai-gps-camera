@@ -23,6 +23,7 @@
  *
  *   node scripts/check-address.mjs
  */
+import { readFileSync } from "node:fs";
 import { chromium } from "playwright";
 import { createServer } from "vite";
 
@@ -168,6 +169,17 @@ try {
       madhavaram: [13.110432, 80.243609, [
         at("2-143, Perambur, Chennai, Tamil Nadu 600011, India", undefined, 13.11045, 80.24369),
       ]],
+      // Vyasarpadi, 3 Dec (Nothing Phone 3): 12 m from BB Road's centreline,
+      // a tertiary road, and Google's nearest building on a road 1 km off
+      bbRoad: [13.109189, 80.252425, [
+        at("140, Perambur Paper Mills Rd, Chinnaiyan Colony, Vyasarpadi, Chennai, Tamil Nadu 600011, India", "Perambur Paper Mills Road"),
+      ]],
+      // Perambur, 3 Dec: the photographer was on School Road, which
+      // OpenStreetMap has without a name; the nearest named road is 53 m
+      // off, so Google's answer stands
+      schoolRoad: [13.111441, 80.245277, [
+        at("13/26, Raja Badar St, Chinnaiyan Colony, Perambur, Chennai, Tamil Nadu 600011, India", "Raja Badar Street"),
+      ]],
       // Adambakkam (recorded from the phone geocoder): a corner plot on
       // 4th Street first, the main road's buildings behind it, at the
       // junction of the two
@@ -226,6 +238,16 @@ try {
     roads.madhavaram === "Madhavaram High Road, Perambur, Chennai, Tamil Nadu - 600011",
     `${roads.madhavaram} — ${roads.madhavaramWhy}`
   );
+  check(
+    "a main road counts as under the photo further from its centreline (BB Road, 12 m, tertiary)",
+    roads.bbRoad === "BB Road, Chinnaiyan Colony, Vyasarpadi, Chennai, Tamil Nadu - 600011",
+    `${roads.bbRoad} — ${roads.bbRoadWhy}`
+  );
+  check(
+    "away from any named road Google's answer stands (School Road, unnamed in OpenStreetMap)",
+    roads.schoolRoad === "13/26, Raja Badar St, Chinnaiyan Colony, Perambur, Chennai, Tamil Nadu - 600011" && !roads.schoolRoadWhy,
+    `${roads.schoolRoad} ${roads.schoolRoadWhy ?? ""}`
+  );
   // 7.2 m from the main road and 7.4 m from 4th Street: a junction, where
   // the road lines cannot say which one the photo is of
   check(
@@ -243,6 +265,35 @@ try {
     roads.chandigarh === "128, Sector 11-A, Sector 11, Chandigarh - 160011",
     roads.chandigarh
   );
+
+  // Google's own answers, recorded on the emulator (4 Dec) at points
+  // from a survey of 480 across Chennai: which of them the card prints
+  // (geo/streetLine.ts), and the road's name where none is on it.
+  const cases = JSON.parse(readFileSync(new URL("./address-cases.json", import.meta.url), "utf8"));
+  const got = await page.evaluate(async (cases) => {
+    const at = (lat, lng) => `${lat.toFixed(5)},${lng.toFixed(5)}`;
+    const byAt = new Map(cases.map((c) => [at(c.lat, c.lng), c]));
+    window.Capacitor = {
+      Plugins: {
+        NativeBridge: {
+          reverseGeocode: async ({ lat, lng }) => {
+            const c = byAt.get(at(lat, lng));
+            return c ? { ok: true, addressLine: c.addressLine, results: c.results } : { ok: false };
+          },
+        },
+      },
+    };
+    const { useSettingsStore } = await import("/src/store.ts");
+    useSettingsStore.getState().setSettings({ geocoder: "auto" });
+    const { clearAddressCache } = await import("/src/lib/geocache.ts");
+    await clearAddressCache();
+    const { reverseGeocode } = await import("/src/lib/geocode.ts");
+    const out = [];
+    for (const c of cases) out.push((await reverseGeocode(c.lat, c.lng))?.address);
+    delete window.Capacitor;
+    return out;
+  }, cases);
+  cases.forEach((c, k) => check(c.why, got[k] === c.expect, got[k]));
 
   // The browser build: OpenStreetMap's answer, formatted only (its zone
   // and ward tokens, and the country, are not part of an address).

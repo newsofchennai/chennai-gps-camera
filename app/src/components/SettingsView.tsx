@@ -1,3 +1,5 @@
+import { updateText, useUpdateOffer } from "./UpdateBanner";
+import { checkForUpdate, startUpdate } from "../lib/update";
 import { useEffect, useRef, useState } from "react";
 import { ChevronDown } from "lucide-react";
 import { Screen, Row, Toggle, blurOnEnter } from "./ui";
@@ -276,6 +278,17 @@ export default function SettingsView() {
             onChange={(v) => setSettings({ mirrorFrontPhoto: v })}
           />
         </Row>
+        {isNativeApp() && (
+          <Row
+            label="Also save the original photo"
+            hint="A second copy of each photo without the card, in DCIM/GPS Camera/Originals, to share the plain picture. Uses more storage. Videos are saved with the card only."
+          >
+            <Toggle
+              on={settings.saveOriginals === true}
+              onChange={(v) => setSettings({ saveOriginals: v })}
+            />
+          </Row>
+        )}
       </div>
 
       <div className="card">
@@ -726,13 +739,16 @@ export default function SettingsView() {
             label="Android app (APK)"
             hint="Native Android build — English addresses from the phone's own geocoder, saves straight to the gallery"
             onClick={() => {
-              // always the newest release asset, straight from GitHub —
-              // avoids the Cloudflare-cached copy of the self-hosted file
+              // the newest release, straight from GitHub — avoids the
+              // Cloudflare-cached copy of the self-hosted file. Its APK is
+              // named for its version, so the release page, not a file
+              // name that changes ("app-release.apk" stopped existing)
               window.location.href =
-                "https://github.com/reclaimchennai/chennai-gps-camera/releases/latest/download/app-release.apk";
+                "https://github.com/reclaimchennai/chennai-gps-camera/releases/latest";
             }}
           />
         )}
+        {native && <UpdateRow />}
         <Row
           label="Report an issue"
           hint="Send feedback or a bug"
@@ -748,7 +764,7 @@ export default function SettingsView() {
           hint="What stays on your device, and the few things that don't"
           onClick={() => {
             window.open(
-              "https://cam.reclaimchennai.city/privacy.html",
+              "https://cam.reclaim.city/privacy.html",
               "_blank",
               "noopener,noreferrer"
             );
@@ -756,5 +772,46 @@ export default function SettingsView() {
         />
       </div>
     </Screen>
+  );
+}
+
+/** Settings → "App updates": what is installed, and the update when one
+ *  is out — a tap looks again, whatever the last check said. */
+function UpdateRow() {
+  const offer = useUpdateOffer();
+  const [state, setState] = useState<"idle" | "checking" | "current">("idle");
+  const text = offer && updateText(offer);
+  return (
+    <Row
+      label={
+        !offer
+          ? "App updates"
+          : offer.stage === "offer"
+            ? offer.versionName
+              ? `Update to ${offer.versionName}`
+              : "Update the app"
+            : text!.title
+      }
+      hint={
+        offer
+          ? offer.stage === "offer"
+            ? `You have ${offer.current}. ${offer.via === "play" ? "Updates here, from Google Play" : offer.via === "store" ? "Opens Google Play" : "Downloads the new APK"}`
+            : text!.detail
+          : state === "checking"
+            ? "Checking…"
+            : state === "current"
+              ? "You have the newest version"
+              : "Tap to check for a new version"
+      }
+      onClick={async () => {
+        if (offer) {
+          void startUpdate(offer);
+          return;
+        }
+        setState("checking");
+        const o = await checkForUpdate(true);
+        setState(o ? "idle" : "current");
+      }}
+    />
   );
 }

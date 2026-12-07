@@ -1,0 +1,844 @@
+[
+ {
+  "why": "the reported BB Road photo, with all five of Google's answers: a building Google lists on B B Rd is printed as Google gives it",
+  "lat": 13.109189,
+  "lng": 80.252425,
+  "addressLine": "158, Chinnaiyan Colony, Perambur, Chennai, Tamil Nadu 600011, India",
+  "results": [
+   {
+    "line": "158, Chinnaiyan Colony, Perambur, Chennai, Tamil Nadu 600011, India",
+    "feature": "158",
+    "premises": "158",
+    "subLocality": "Perambur",
+    "locality": "Chennai",
+    "lat": 13.109278,
+    "lng": 80.252353
+   },
+   {
+    "line": "140, Perambur Paper Mills Rd, Chinnaiyan Colony, Vyasarpadi, Chennai, Tamil Nadu 600011, India",
+    "feature": "140",
+    "thoroughfare": "Perambur Paper Mills Road",
+    "subThoroughfare": "140",
+    "subLocality": "Vyasarpadi",
+    "locality": "Chennai",
+    "lat": 13.1091076,
+    "lng": 80.2523577
+   },
+   {
+    "line": "81, Chinnaiyan Colony, Perambur, Chennai, Tamil Nadu 600011, India",
+    "feature": "81",
+    "premises": "81",
+    "subLocality": "Perambur",
+    "locality": "Chennai",
+    "lat": 13.1090692,
+    "lng": 80.2522534
+   },
+   {
+    "line": "172-81, B B Rd, Chinnaiyan Colony, Perambur, Chennai, Tamil Nadu 600011, India",
+    "feature": "172-81",
+    "premises": "172-81",
+    "thoroughfare": "B B Road",
+    "subLocality": "Perambur",
+    "locality": "Chennai",
+    "lat": 13.108987,
+    "lng": 80.252347
+   },
+   {
+    "line": "B.B. Road, Chinnaiyan Colony, Vyasarpadi, Chennai, Tamil Nadu 600039, India",
+    "feature": "B.B. Road",
+    "subLocality": "Vyasarpadi",
+    "locality": "Chennai",
+    "lat": 13.108689,
+    "lng": 80.252474
+   }
+  ],
+  "expect": "172-81, B B Rd, Chinnaiyan Colony, Perambur, Chennai, Tamil Nadu - 600011"
+ },
+ {
+  "why": "Kamaraj Salai is Kamarajar Salai, a letter apart",
+  "lat": 13.165049,
+  "lng": 80.254068,
+  "addressLine": "5 lalbagathoor sasthri, MGR Nagar 1st St, Periya Thoppu, Manali, Chennai, Tamil Nadu 600051, India",
+  "results": [
+   {
+    "line": "5 lalbagathoor sasthri, MGR Nagar 1st St, Periya Thoppu, Manali, Chennai, Tamil Nadu 600051, India",
+    "feature": "5 lalbagathoor sasthri",
+    "thoroughfare": "MGR Nagar 1st Street",
+    "subThoroughfare": "5 lalbagathoor sasthri",
+    "subLocality": "Manali",
+    "locality": "Chennai",
+    "lat": 13.1650983,
+    "lng": 80.2541007
+   },
+   {
+    "line": "23, Kamaraj Salai, Periya Thoppu, Manali, Chennai, Tamil Nadu 600051, India",
+    "feature": "23",
+    "thoroughfare": "Kamaraj Salai",
+    "subThoroughfare": "23",
+    "subLocality": "Manali",
+    "locality": "Chennai",
+    "lat": 13.1649966,
+    "lng": 80.2540731
+   },
+   {
+    "line": "26c, Kamaraj Salai, Shastri Nagar, Periya Thoppu, Manali, Chennai, Tamil Nadu 600068, India",
+    "feature": "26c",
+    "thoroughfare": "Kamaraj Salai",
+    "subThoroughfare": "26c",
+    "subLocality": "Manali",
+    "locality": "Chennai",
+    "lat": 13.165163399999999,
+    "lng": 80.2539565
+   },
+   {
+    "line": "41, Market, Periya Thoppu, Chinnamattur, Chennai, Tamil Nadu 600051, India",
+    "feature": "41",
+    "premises": "41",
+    "thoroughfare": "Market",
+    "subLocality": "Chinnamattur",
+    "locality": "Chennai",
+    "lat": 13.164949,
+    "lng": 80.25422999999999
+   },
+   {
+    "line": "Sasthiri Nagar Manali, Periya Thoppu, Manali, Chennai, Tamil Nadu 600068, India",
+    "feature": "Sasthiri Nagar Manali",
+    "subLocality": "Manali",
+    "locality": "Chennai",
+    "lat": 13.165555,
+    "lng": 80.253264
+   }
+  ],
+  "expect": "23, Kamaraj Salai, Periya Thoppu, Manali, Chennai, Tamil Nadu - 600051"
+ },
+ {
+  "why": "13 m from Valmiki Street, a 6 m street: past its reach, but Google lists a building on it and its nearest has no street",
+  "lat": 13.046736,
+  "lng": 80.240165,
+  "addressLine": "18/12A, Thirumurthy Nagar, Satyamurthy Nagar, T. Nagar, Chennai, Tamil Nadu 600017, India",
+  "results": [
+   {
+    "line": "18/12A, Thirumurthy Nagar, Satyamurthy Nagar, T. Nagar, Chennai, Tamil Nadu 600017, India",
+    "feature": "18/12A",
+    "premises": "18/12A",
+    "subLocality": "T. Nagar",
+    "locality": "Chennai",
+    "lat": 13.0468383,
+    "lng": 80.24018339999999
+   },
+   {
+    "line": "20/12, Thirumurthy Nagar, Satyamurthy Nagar, T. Nagar, Chennai, Tamil Nadu 600017, India",
+    "feature": "20/12",
+    "premises": "20/12",
+    "subLocality": "T. Nagar",
+    "locality": "Chennai",
+    "lat": 13.0466883,
+    "lng": 80.2400541
+   },
+   {
+    "line": "18/12A, Valmiki St, Thirumurthy Nagar, Satyamurthy Nagar, T. Nagar, Chennai, Tamil Nadu 600017, India",
+    "feature": "18/12A",
+    "premises": "18/12A",
+    "thoroughfare": "Valmiki Street",
+    "subLocality": "T. Nagar",
+    "locality": "Chennai",
+    "lat": 13.046798299999999,
+    "lng": 80.2403558
+   },
+   {
+    "line": "15 F, Valmiki St, Thirumurthy Nagar, Satyamurthy Nagar, T. Nagar, Chennai, Tamil Nadu 600017, India",
+    "feature": "15 F",
+    "thoroughfare": "Valmiki Street",
+    "subThoroughfare": "15 F",
+    "subLocality": "T. Nagar",
+    "locality": "Chennai",
+    "lat": 13.046576,
+    "lng": 80.240106
+   },
+   {
+    "line": "Thirumalai Pillai Road, Rama Kamath Puram, T. Nagar, Chennai, Tamil Nadu 600017, India",
+    "feature": "Thirumalai Pillai Road",
+    "subLocality": "T. Nagar",
+    "locality": "Chennai",
+    "lat": 13.04651,
+    "lng": 80.239593
+   }
+  ],
+  "expect": "18/12A, Valmiki St, Thirumurthy Nagar, Satyamurthy Nagar, T. Nagar, Chennai, Tamil Nadu - 600017"
+ },
+ {
+  "why": "54th Ln 9 m off, Inner Ring Road 12 m: Google names a street the map has nowhere near, so its answer stands",
+  "lat": 13.032311,
+  "lng": 80.211966,
+  "addressLine": "No. 7, Vigneswar Apartments, 1A, 54th Ln, 11th Avenue, Ashok Nagar, Chennai, Tamil Nadu 600083, India",
+  "results": [
+   {
+    "line": "No. 7, Vigneswar Apartments, 1A, 54th Ln, 11th Avenue, Ashok Nagar, Chennai, Tamil Nadu 600083, India",
+    "feature": "No. 7, Vigneswar Apartments",
+    "thoroughfare": "54th Lane",
+    "subThoroughfare": "1A",
+    "subLocality": "Ashok Nagar",
+    "locality": "Chennai",
+    "lat": 13.0322842,
+    "lng": 80.2120403
+   },
+   {
+    "line": "1A, 54th Ln, 11th Avenue, Ashok Nagar, Chennai, Tamil Nadu 600083, India",
+    "feature": "1A",
+    "thoroughfare": "54th Lane",
+    "subThoroughfare": "1A",
+    "subLocality": "Ashok Nagar",
+    "locality": "Chennai",
+    "lat": 13.0323324,
+    "lng": 80.2120628
+   },
+   {
+    "line": "2, 11th Ave, 11th Avenue, Indira Colony, Ashok Nagar, Chennai, Tamil Nadu 600083, India",
+    "feature": "2",
+    "thoroughfare": "11th Avenue",
+    "subThoroughfare": "2",
+    "subLocality": "Ashok Nagar",
+    "locality": "Chennai",
+    "lat": 13.032003699999999,
+    "lng": 80.2118789
+   },
+   {
+    "line": "Ashok Nagar, 1st Avenue, Indira Colony, Ashok Nagar, Chennai, Tamil Nadu 600083, India",
+    "feature": "Ashok Nagar",
+    "thoroughfare": "1st Avenue",
+    "subLocality": "Ashok Nagar",
+    "locality": "Chennai",
+    "lat": 13.032627999999999,
+    "lng": 80.21200999999999
+   },
+   {
+    "line": "7, 54th Ln, 11th Avenue, Indira Colony, Ashok Nagar, Chennai, Tamil Nadu 600083, India",
+    "feature": "7",
+    "thoroughfare": "54th Lane",
+    "subThoroughfare": "7",
+    "subLocality": "Ashok Nagar",
+    "locality": "Chennai",
+    "lat": 13.0322076,
+    "lng": 80.2121241
+   }
+  ],
+  "expect": "No. 7, Vigneswar Apartments, 1A, 54th Ln, 11th Avenue, Ashok Nagar, Chennai, Tamil Nadu - 600083"
+ },
+ {
+  "why": "14 m from VOC Street; Google nearest is on Perambur Red Hills High Rd, mapped as Paper Mills Road (alias)",
+  "lat": 13.131909,
+  "lng": 80.212123,
+  "addressLine": "No 17, 28, Perambur Red Hills High Rd, Rajan Nagar, Lakshmipuram, Kolathur, Chennai, Tamil Nadu 600099, India",
+  "results": [
+   {
+    "line": "No 17, 28, Perambur Red Hills High Rd, Rajan Nagar, Lakshmipuram, Kolathur, Chennai, Tamil Nadu 600099, India",
+    "feature": "No 17",
+    "thoroughfare": "Perambur Red Hills High Road",
+    "subThoroughfare": "28",
+    "subLocality": "Kolathur",
+    "locality": "Chennai",
+    "lat": 13.132055999999999,
+    "lng": 80.2121365
+   },
+   {
+    "line": "26, VOC St, Rajan Nagar, Lakshmi Puram, Kolathur, Chennai, Tamil Nadu 600099, India",
+    "feature": "26",
+    "thoroughfare": "VOC Street",
+    "subThoroughfare": "26",
+    "subLocality": "Kolathur",
+    "locality": "Chennai",
+    "lat": 13.131962999999999,
+    "lng": 80.212088
+   },
+   {
+    "line": "ANNAI CLINIC Perambur Red Hills High Rd , Retteri, Rajan Nagar , Kolathur, chennai , Tamilnadu 600099, next to K2 gym, Rajan Nagar, Lakshmipuram, Kolathur, Chennai, Tamil Nadu 600099, India",
+    "feature": "ANNAI CLINIC Perambur Red Hills High Rd , Retteri, Rajan Nagar , Kolathur, chennai , Tamilnadu 600099",
+    "subLocality": "Kolathur",
+    "locality": "Chennai",
+    "lat": 13.1319439,
+    "lng": 80.2122454
+   },
+   {
+    "line": "Maaya Speciality Hospitals, 12A, Rajan Nagar, Lakshmi Puram, Kolathur, Chennai, Tamil Nadu 600099, India",
+    "feature": "Maaya Speciality Hospitals",
+    "premises": "12A",
+    "subLocality": "Kolathur",
+    "locality": "Chennai",
+    "lat": 13.131646,
+    "lng": 80.212175
+   },
+   {
+    "line": "Lakshmipuram (Vinayakapuram), Perambur High Rd, Rajan Nagar, Lakshmipuram, Chennai, Tamil Nadu 600099, India",
+    "feature": "Lakshmipuram (Vinayakapuram)",
+    "thoroughfare": "Perambur High Road",
+    "subLocality": "Madhavaram",
+    "locality": "Chennai",
+    "lat": 13.132125,
+    "lng": 80.21241599999999
+   }
+  ],
+  "expect": "26, VOC St, Rajan Nagar, Lakshmi Puram, Kolathur, Chennai, Tamil Nadu - 600099"
+ },
+ {
+  "why": "on Major Mukund Varadharajan Salai, which Google calls Velachery Main Rd (the next stretch on the map): Google wording stands",
+  "lat": 12.924382,
+  "lng": 80.19736,
+  "addressLine": "137, Velachery Main Rd, Pallikaranai, Medavakkam, Tamil Nadu 600100, India",
+  "results": [
+   {
+    "line": "137, Velachery Main Rd, Pallikaranai, Medavakkam, Tamil Nadu 600100, India",
+    "feature": "137",
+    "thoroughfare": "Velachery Main Road",
+    "subThoroughfare": "137",
+    "subLocality": "Pallikaranai",
+    "locality": "Medavakkam",
+    "lat": 12.924430899999999,
+    "lng": 80.1972898
+   },
+   {
+    "line": "94, Pallikaranai, Medavakkam, Tamil Nadu 600100, India",
+    "feature": "94",
+    "premises": "94",
+    "subLocality": "Pallikaranai",
+    "locality": "Medavakkam",
+    "lat": 12.924351999999999,
+    "lng": 80.197295
+   },
+   {
+    "line": "W5FW+PVH, 93, Velachery Main Rd, Pallikaranai, Medavakkam, Tamil Nadu 600100, India",
+    "feature": "W5FW+PVH",
+    "premises": "93",
+    "thoroughfare": "Velachery Main Road",
+    "subLocality": "Pallikaranai",
+    "locality": "Medavakkam",
+    "lat": 12.924313099999999,
+    "lng": 80.1971719
+   },
+   {
+    "line": "132, Velachery Main Rd, Pallikaranai, Medavakkam, Tamil Nadu 600100, India",
+    "feature": "132",
+    "thoroughfare": "Velachery Main Road",
+    "subThoroughfare": "132",
+    "subLocality": "Pallikaranai",
+    "locality": "Medavakkam",
+    "lat": 12.9241891,
+    "lng": 80.1973592
+   },
+   {
+    "line": "Jeyachandran Nagar, Medavakkam, Tamil Nadu 600100, India",
+    "feature": "Jeyachandran Nagar",
+    "subLocality": "Medavakkam",
+    "locality": "Medavakkam",
+    "lat": 12.92342,
+    "lng": 80.197344
+   }
+  ],
+  "expect": "137, Velachery Main Rd, Pallikaranai, Medavakkam, Tamil Nadu - 600100"
+ },
+ {
+  "why": "in a lane OpenStreetMap leaves unnamed, 10 m from Ennore High Road: Google names the lane, and every answer is on it",
+  "lat": 13.157451,
+  "lng": 80.303419,
+  "addressLine": "24/93A, Ellaiamman Koil St, Sathiyamoorthy Nagar, Rajakadai, Tiruvottiyur, Chennai, Tamil Nadu 600019, India",
+  "results": [
+   {
+    "line": "24/93A, Ellaiamman Koil St, Sathiyamoorthy Nagar, Rajakadai, Tiruvottiyur, Chennai, Tamil Nadu 600019, India",
+    "feature": "24/93A",
+    "premises": "24/93A",
+    "thoroughfare": "Ellaiamman Koil Street",
+    "subLocality": "Tiruvottiyur",
+    "locality": "Chennai",
+    "lat": 13.157484,
+    "lng": 80.30340090000001
+   },
+   {
+    "line": "93/5, Ellaiamman Koil St, Sathiyamoorthy Nagar, Rajakadai, Tiruvottiyur, Chennai, Tamil Nadu 600019, India",
+    "feature": "93/5",
+    "thoroughfare": "Ellaiamman Koil Street",
+    "subThoroughfare": "93/5",
+    "subLocality": "Tiruvottiyur",
+    "locality": "Chennai",
+    "lat": 13.1574549,
+    "lng": 80.3034361
+   },
+   {
+    "line": "Shanmugavalli illam, Apparao Quarters, 93c, Ellaiamman Koil St, Sathiyamoorthy Nagar, Rajakadai, Tiruvottiyur, Chennai, Tamil Nadu 600019, India",
+    "feature": "Apparao Quarters",
+    "premises": "Apparao Quarters",
+    "thoroughfare": "Ellaiamman Koil Street",
+    "subThoroughfare": "93c",
+    "subLocality": "Tiruvottiyur",
+    "locality": "Chennai",
+    "lat": 13.1574622,
+    "lng": 80.3035233
+   },
+   {
+    "line": "127/8, Ellaiamman Koil St, Radhakrishnan Nagar, Rajakadai, Tiruvottiyur, Chennai, Tamil Nadu 600019, India",
+    "feature": "127/8",
+    "thoroughfare": "Ellaiamman Koil Street",
+    "subThoroughfare": "127/8",
+    "subLocality": "Tiruvottiyur",
+    "locality": "Chennai",
+    "lat": 13.157595899999999,
+    "lng": 80.3035371
+   },
+   {
+    "line": "14, Ellaiamman Koil St, Sathiyamoorthy Nagar, Rajakadai, Tiruvottiyur, Chennai, Tamil Nadu 600019, India",
+    "feature": "14",
+    "thoroughfare": "Ellaiamman Koil Street",
+    "subThoroughfare": "14",
+    "subLocality": "Tiruvottiyur",
+    "locality": "Chennai",
+    "lat": 13.1575432,
+    "lng": 80.30349170000001
+   }
+  ],
+  "expect": "24/93A, Ellaiamman Koil St, Sathiyamoorthy Nagar, Rajakadai, Tiruvottiyur, Chennai, Tamil Nadu - 600019"
+ },
+ {
+  "why": "on LIC Colony Main Road, Google listing only an apartment block: the road, without the block name and number",
+  "lat": 12.977604,
+  "lng": 80.222642,
+  "addressLine": "Mahalakshmi Apartment Block-A, 4/1-28, LIC Colony, Velachery, Chennai, Tamil Nadu 600042, India",
+  "results": [
+   {
+    "line": "Mahalakshmi Apartment Block-A, 4/1-28, LIC Colony, Velachery, Chennai, Tamil Nadu 600042, India",
+    "feature": "Mahalakshmi Apartment Block-A",
+    "premises": "4/1-28",
+    "subLocality": "Velachery",
+    "locality": "Chennai",
+    "lat": 12.9776849,
+    "lng": 80.22260539999999
+   },
+   {
+    "line": "25/11, Dhandeeswaram, Velachery, Chennai, Tamil Nadu 600042, India",
+    "feature": "25/11",
+    "premises": "25/11",
+    "subLocality": "Velachery",
+    "locality": "Chennai",
+    "lat": 12.977535,
+    "lng": 80.2227596
+   },
+   {
+    "line": "23, Tansi Nagar 1st St, Tansi Nagar, Velachery, Chennai, Tamil Nadu 600042, India",
+    "feature": "23",
+    "thoroughfare": "Tansi Nagar 1st Street",
+    "subThoroughfare": "23",
+    "subLocality": "Velachery",
+    "locality": "Chennai",
+    "lat": 12.9776624,
+    "lng": 80.2227549
+   },
+   {
+    "line": "1, 3rd, & 4th Floor, Tansi Nagar 2nd Street, Link Road, Jawaharlal Nehru Salai, beside Royal Shoppe, Taramani, Velachery, Chennai, Tamil Nadu 600042, India",
+    "feature": "1, 3rd, & 4th Floor, Tansi Nagar 2nd Street",
+    "premises": "Link Road",
+    "thoroughfare": "Jawaharlal Nehru Salai",
+    "subLocality": "Velachery",
+    "locality": "Chennai",
+    "lat": 12.9774962,
+    "lng": 80.223001
+   },
+   {
+    "line": "17, 1st St, LIC Colony, Velachery, Chennai, Tamil Nadu 600042, India",
+    "feature": "17",
+    "thoroughfare": "1st Street",
+    "subThoroughfare": "17",
+    "subLocality": "Velachery",
+    "locality": "Chennai",
+    "lat": 12.9779664,
+    "lng": 80.22268989999999
+   }
+  ],
+  "expect": "LIC Colony Main Road, LIC Colony, Velachery, Chennai, Tamil Nadu - 600042"
+ },
+ {
+  "why": "GNT Rd is Grand Northern Trunk Road (initials)",
+  "lat": 13.184226,
+  "lng": 80.192242,
+  "addressLine": "55MR+PX4, GNT Rd, Red Hills, Thandalkalani, Tamil Nadu 600052, India",
+  "results": [
+   {
+    "line": "55MR+PX4, GNT Rd, Red Hills, Thandalkalani, Tamil Nadu 600052, India",
+    "feature": "55MR+PX4",
+    "thoroughfare": "GNT Road",
+    "subLocality": "Red Hills",
+    "locality": "Thandalkalani",
+    "lat": 13.184292099999999,
+    "lng": 80.1925193
+   },
+   {
+    "line": "55MR+PX4, GNT Rd, Red Hills, Thandalkalani, Tamil Nadu 600052, India",
+    "feature": "55MR+PX4",
+    "thoroughfare": "GNT Road",
+    "subLocality": "Red Hills",
+    "locality": "Thandalkalani",
+    "lat": 13.184254099999999,
+    "lng": 80.1924478
+   },
+   {
+    "line": "Ayurveda Ashramam, Thandalkalani, Tamil Nadu 600052, India",
+    "feature": "Ayurveda Ashramam",
+    "subLocality": "Ponneri",
+    "locality": "Thandalkalani",
+    "lat": 13.184336,
+    "lng": 80.19182300000001
+   },
+   {
+    "line": "256, NH 16, Jeyachandra Nagar, Red Hills, Thandalkalani, Tamil Nadu 600052, India",
+    "feature": "256",
+    "thoroughfare": "National Highway 16",
+    "subThoroughfare": "256",
+    "subLocality": "Red Hills",
+    "locality": "Thandalkalani",
+    "lat": 13.1846483,
+    "lng": 80.1924149
+   },
+   {
+    "line": "6, GNT Rd, near nel arisi mandabam, Red Hills, Thandalkalani, Tamil Nadu 600052, India",
+    "feature": "6",
+    "thoroughfare": "GNT Road",
+    "subThoroughfare": "6",
+    "subLocality": "Red Hills",
+    "locality": "Thandalkalani",
+    "lat": 13.1844001,
+    "lng": 80.1918228
+   }
+  ],
+  "expect": "GNT Rd, Red Hills, Thandalkalani, Tamil Nadu - 600052"
+ },
+ {
+  "why": "Kolkata: 11 m from Karl Marx Sarani, Google nearest on Garden Reach Rd; Google lists a building on Karl Marx Sarani Rd (Sarani is Road)",
+  "lat": 22.540566,
+  "lng": 88.296107,
+  "addressLine": "7, Garden Reach Rd, Netaji Subhas Dock, Garden Reach, Kolkata, West Bengal 700024, India",
+  "results": [
+   {
+    "line": "7, Garden Reach Rd, Netaji Subhas Dock, Garden Reach, Kolkata, West Bengal 700024, India",
+    "feature": "7",
+    "thoroughfare": "Garden Reach Road",
+    "subThoroughfare": "7",
+    "subLocality": "Garden Reach",
+    "locality": "Kolkata",
+    "lat": 22.540592,
+    "lng": 88.2960638
+   },
+   {
+    "line": "7, Garden Reach Rd, Netaji Subhas Dock, Garden Reach, Kolkata, West Bengal 700024, India",
+    "feature": "7",
+    "thoroughfare": "Garden Reach Road",
+    "subThoroughfare": "7",
+    "subLocality": "Garden Reach",
+    "locality": "Kolkata",
+    "lat": 22.5406193,
+    "lng": 88.29601009999999
+   },
+   {
+    "line": "26, Karl Marx Sarani Rd, Babu Bazar, Khidirpur, Kolkata, West Bengal 700024, India",
+    "feature": "26",
+    "thoroughfare": "Karl Marx Sarani Road",
+    "subThoroughfare": "26",
+    "subLocality": "Khidirpur",
+    "locality": "Kolkata",
+    "lat": 22.540647200000002,
+    "lng": 88.2962766
+   },
+   {
+    "line": "26, Karl Marx Sarani Rd, CISF Quarters, Netaji Subhas Dock, Garden Reach, Kolkata, West Bengal 700024, India",
+    "feature": "26",
+    "thoroughfare": "Karl Marx Sarani Road",
+    "subThoroughfare": "26",
+    "subLocality": "Garden Reach",
+    "locality": "Kolkata",
+    "lat": 22.5406346,
+    "lng": 88.2963274
+   },
+   {
+    "line": "Garden Reach Ship Builders, Netaji Subhas Dock, Garden Reach, Kolkata, West Bengal 700024, India",
+    "feature": "Garden Reach Ship Builders",
+    "subLocality": "Garden Reach",
+    "locality": "Kolkata",
+    "lat": 22.539410999999998,
+    "lng": 88.295802
+   }
+  ],
+  "expect": "26, Karl Marx Sarani Rd, Babu Bazar, Khidirpur, Kolkata, West Bengal 700024"
+ },
+ {
+  "why": "Hyderabad: on street number 3, Google nearest has no street; its Street No. 3 answer is printed (No. is Number)",
+  "lat": 17.470581,
+  "lng": 78.544008,
+  "addressLine": "136, Vinayak Nagar, Sri Laxmi Enclave, AS Rao Nagar, Secunderabad, Telangana 500056, India",
+  "results": [
+   {
+    "line": "136, Vinayak Nagar, Sri Laxmi Enclave, AS Rao Nagar, Secunderabad, Telangana 500056, India",
+    "feature": "136",
+    "premises": "136",
+    "subLocality": "AS Rao Nagar",
+    "locality": "Secunderabad",
+    "lat": 17.4705586,
+    "lng": 78.5440942
+   },
+   {
+    "line": "137, Vinayak Nagar, AS Rao Nagar, Secunderabad, Telangana 500056, India",
+    "feature": "137",
+    "premises": "137",
+    "subLocality": "AS Rao Nagar",
+    "locality": "Secunderabad",
+    "lat": 17.4707249,
+    "lng": 78.54397809999999
+   },
+   {
+    "line": "137, Vinayak Nagar, AS Rao Nagar, Secunderabad, Telangana 500056, India",
+    "feature": "137",
+    "premises": "137",
+    "subLocality": "AS Rao Nagar",
+    "locality": "Secunderabad",
+    "lat": 17.4706664,
+    "lng": 78.54391369999999
+   },
+   {
+    "line": "147, Street No. 4, Dinakar Nagar, Sri Laxmi Enclave, AS Rao Nagar, Secunderabad, Telangana 500056, India",
+    "feature": "147",
+    "thoroughfare": "Street Number 4",
+    "subThoroughfare": "147",
+    "subLocality": "AS Rao Nagar",
+    "locality": "Secunderabad",
+    "lat": 17.4707141,
+    "lng": 78.54414659999999
+   },
+   {
+    "line": "102, Street No. 3, Vinayak Nagar, Sri Laxmi Enclave, AS Rao Nagar, Secunderabad, Telangana 500056, India",
+    "feature": "102",
+    "thoroughfare": "Street Number 3",
+    "subThoroughfare": "102",
+    "subLocality": "AS Rao Nagar",
+    "locality": "Secunderabad",
+    "lat": 17.4704245,
+    "lng": 78.54419399999999
+   }
+  ],
+  "expect": "102, Street No. 3, Vinayak Nagar, Sri Laxmi Enclave, AS Rao Nagar, Secunderabad, Telangana 500056"
+ },
+ {
+  "why": "Delhi: 9 m from Gali Number 1, Google nearest on Gali No. 7: a numbered gali is in every colony, so the map never overrules Google on it",
+  "lat": 28.698109,
+  "lng": 77.300867,
+  "addressLine": "515, Gali No. 7, Block D, Harsh Vihar, Mandoli, Delhi, 110093, India",
+  "results": [
+   {
+    "line": "515, Gali No. 7, Block D, Harsh Vihar, Mandoli, Delhi, 110093, India",
+    "feature": "515",
+    "thoroughfare": "Gali Number 7",
+    "subThoroughfare": "515",
+    "subLocality": "Mandoli",
+    "locality": "Delhi",
+    "lat": 28.698113900000003,
+    "lng": 77.3009342
+   },
+   {
+    "line": "585/9, D/585/9, Street No. 2, Block D, Ashok Nagar, Shahdara, New Delhi, Delhi, 110093, India",
+    "feature": "585/9",
+    "premises": "D/585/9",
+    "thoroughfare": "Street Number 2",
+    "subThoroughfare": "585/9",
+    "subLocality": "Shahdara",
+    "locality": "New Delhi",
+    "lat": 28.6981596,
+    "lng": 77.3009057
+   },
+   {
+    "line": "M8X2+69V, Gali No. 7, Block D, Ashok Nagar, Shahdara, Delhi, 110093, India",
+    "feature": "M8X2+69V",
+    "thoroughfare": "Gali Number 7",
+    "subLocality": "Shahdara",
+    "locality": "Delhi",
+    "lat": 28.698113900000003,
+    "lng": 77.3009342
+   },
+   {
+    "line": "D468, Gali No. 11, Block D, Ashok Nagar, Shahdara, New Delhi, Delhi, 110093, India",
+    "feature": "D468",
+    "thoroughfare": "Gali Number 11",
+    "subThoroughfare": "D468",
+    "subLocality": "Shahdara",
+    "locality": "New Delhi",
+    "lat": 28.698011,
+    "lng": 77.300817
+   },
+   {
+    "line": "515, Gali No. 7, West Jyoti Nagar, Block D, Ashok Nagar, Shahdara, Delhi, 110093, India",
+    "feature": "515",
+    "thoroughfare": "Gali Number 7",
+    "subThoroughfare": "515",
+    "subLocality": "Shahdara",
+    "locality": "Delhi",
+    "lat": 28.698106399999997,
+    "lng": 77.3009567
+   }
+  ],
+  "expect": "515, Gali No. 7, Block D, Harsh Vihar, Mandoli, Delhi - 110093"
+ },
+ {
+  "why": "Visakhapatnam: on a road mapped only as Service Road: printed with the highway Google names",
+  "lat": 17.897558,
+  "lng": 83.378514,
+  "addressLine": "NH 16, Vemulavalasa, Andhra Pradesh 530052, India",
+  "results": [
+   {
+    "line": "V9XG+4WQ, KALLALLU ROAD, beside SUBHASRI, Function Hall, Anandapuram, Vemulavalasa, Andhra Pradesh 530052, India",
+    "feature": "V9XG+4WQ",
+    "thoroughfare": "KALLALLU ROAD",
+    "subLocality": "Anandapuram",
+    "locality": "Anandapuram",
+    "lat": 17.897899799999998,
+    "lng": 83.37741559999999
+   },
+   {
+    "line": "NH 16, Vemulavalasa, Andhra Pradesh 530052, India",
+    "feature": "Raipur - Jagdalpur - Vishakhapatnam Road",
+    "thoroughfare": "Raipur - Jagdalpur - Vishakhapatnam Road",
+    "subLocality": "Anandapuram",
+    "locality": "Vemulavalasa",
+    "lat": 17.897575944405755,
+    "lng": 83.37857986931046
+   },
+   {
+    "line": "26-15-5, Vemulavalasa, Andhra Pradesh 530052, India",
+    "feature": "26-15-5",
+    "premises": "26-15-5",
+    "subLocality": "Anandapuram",
+    "locality": "Vemulavalasa",
+    "lat": 17.898318,
+    "lng": 83.380358
+   },
+   {
+    "line": "3-51, opp. Grameena Vikas Bank, Vemulavalasa, Andhra Pradesh 530052, India",
+    "feature": "3-51",
+    "premises": "3-51",
+    "subLocality": "Anandapuram",
+    "locality": "Vemulavalasa",
+    "lat": 17.8961643,
+    "lng": 83.3799353
+   },
+   {
+    "line": "Vemulavalasa, Andhra Pradesh, India",
+    "feature": "Vemulavalasa",
+    "subLocality": "Anandapuram",
+    "locality": "Vemulavalasa",
+    "lat": 17.8949109,
+    "lng": 83.38094219999999
+   }
+  ],
+  "expect": "Service Road, NH 16, Vemulavalasa, Andhra Pradesh 530052"
+ },
+ {
+  "why": "Bengaluru: on 12th Cross Road, Google nearest has no street; its 12th Cross Rd answer is printed",
+  "lat": 12.977598,
+  "lng": 77.505282,
+  "addressLine": "Revathi Nilayam, Annapoorneshwari Nagar, Annapurneshwari Nagar, Bengaluru, Karnataka 560091, India",
+  "results": [
+   {
+    "line": "Revathi Nilayam, Annapoorneshwari Nagar, Annapurneshwari Nagar, Bengaluru, Karnataka 560091, India",
+    "feature": "Revathi Nilayam",
+    "premises": "Revathi Nilayam",
+    "subLocality": "Annapurneshwari Nagar",
+    "locality": "Bengaluru",
+    "lat": 12.977632900000001,
+    "lng": 77.50530189999999
+   },
+   {
+    "line": "513, 12th Cross Rd, RHCS Layout, Annapoorneshwari Nagar, Sunkadakatte, Bengaluru, Karnataka 560091, India",
+    "feature": "513",
+    "thoroughfare": "12th Cross Road",
+    "subThoroughfare": "513",
+    "subLocality": "Sunkadakatte",
+    "locality": "Bengaluru",
+    "lat": 12.9776096,
+    "lng": 77.50519489999999
+   },
+   {
+    "line": "516, 12th Cross Rd, Arunachalam Layout, Annapurneshwari Nagar, Bengaluru, Karnataka 560091, India",
+    "feature": "516",
+    "thoroughfare": "12th Cross Road",
+    "subThoroughfare": "516",
+    "subLocality": "Annapurneshwari Nagar",
+    "locality": "Bengaluru",
+    "lat": 12.9776169,
+    "lng": 77.5053461
+   },
+   {
+    "line": "St Josephine School Annapoorneshwarinagara, Annapoorneshwari Nagar, Sunkadakatte, Bengaluru, Karnataka 560091, India",
+    "feature": "St Josephine School Annapoorneshwarinagara",
+    "subLocality": "Sunkadakatte",
+    "locality": "Bengaluru",
+    "lat": 12.977846099999999,
+    "lng": 77.5059256
+   },
+   {
+    "line": "531, 12th Cross Rd, 6 Block, Annapoorneshwari Nagar, Sunkadakatte, Bengaluru, Karnataka 560091, India",
+    "feature": "531",
+    "thoroughfare": "12th Cross Road",
+    "subThoroughfare": "531",
+    "subLocality": "Sunkadakatte",
+    "locality": "Bengaluru",
+    "lat": 12.9775581,
+    "lng": 77.5051786
+   }
+  ],
+  "expect": "513, 12th Cross Rd, RHCS Layout, Annapoorneshwari Nagar, Sunkadakatte, Bengaluru, Karnataka 560091"
+ },
+ {
+  "why": "Madurai (a Tamil Nadu tile): on Thirupparankundram Salai, Google listing no building on it",
+  "lat": 9.894275,
+  "lng": 78.081989,
+  "addressLine": "B1 CSI coplex Pasuaa, Pasumalai, Madurai, Tamil Nadu 625004, India",
+  "results": [
+   {
+    "line": "V3VJ+QPQ, Teacher's line, Pasumalai, Madurai, Tamil Nadu 625004, India",
+    "feature": "V3VJ+QPQ",
+    "thoroughfare": "Teacher's line",
+    "subLocality": "Pasumalai",
+    "locality": "Madurai",
+    "lat": 9.8944887,
+    "lng": 78.0818293
+   },
+   {
+    "line": "B1 CSI coplex Pasuaa, Pasumalai, Madurai, Tamil Nadu 625004, India",
+    "feature": "B1 CSI coplex Pasuaa",
+    "subLocality": "Pasumalai",
+    "locality": "Madurai",
+    "lat": 9.8942798,
+    "lng": 78.08221499999999
+   },
+   {
+    "line": "22, Madurai -Thirumangalam Rd, Vinayagar Nagar, Pasumalai, Madurai, Tamil Nadu 625004, India",
+    "feature": "22",
+    "thoroughfare": "Madurai -Thirumangalam Road",
+    "subThoroughfare": "22",
+    "subLocality": "Pasumalai",
+    "locality": "Madurai",
+    "lat": 9.8944201,
+    "lng": 78.0816818
+   },
+   {
+    "line": "V3VJ+8P6, Tirupparankunram Rd, Pasumalai, Madurai, Tamil Nadu 625004, India",
+    "feature": "V3VJ+8P6",
+    "thoroughfare": "Tirupparankunram Road",
+    "subLocality": "Pasumalai",
+    "locality": "Madurai",
+    "lat": 9.8932761,
+    "lng": 78.08177359999999
+   },
+   {
+    "line": "Madurai Tirupparankunram Road, Pasumalai, Madurai, Tamil Nadu 625004, India",
+    "feature": "Madurai Tirupparankunram Road",
+    "subLocality": "Pasumalai",
+    "locality": "Madurai",
+    "lat": 9.894065000000001,
+    "lng": 78.081198
+   }
+  ],
+  "expect": "Thirupparankundram Salai, Pasumalai, Madurai, Tamil Nadu - 625004"
+ }
+]
