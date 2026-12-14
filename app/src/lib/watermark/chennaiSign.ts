@@ -24,12 +24,13 @@ import {
   fmtCoordsLine,
   fmtDateLine,
   fmtWard,
-  fmtZone,
+  fmtZoneValue,
 } from "../geo/format";
 import { latLngToDigipin } from "../geo/digipin";
 import { localStation, localPlace } from "../geo/local-names";
 import { sameStation, preferredStationName } from "../geo/station-id";
 import { tamilBodyName } from "../geo/tn-body-names";
+import { hindiBodyName, isUpBody } from "../geo/up-body-names";
 import {
   isChennaiJurisdiction,
   langOf,
@@ -276,6 +277,27 @@ export function signStyle(data: WatermarkData): SignStyle | null {
       centreLogo: tn.slot,
       logoOnBlue: false,
       plate: BLUE,
+    };
+  }
+
+  // Uttar Pradesh: Delhi's board, as asked for — the green plate, the
+  // body's Hindi name on the left and its English name on the right. No
+  // crest: none of these bodies' arms are held, and nothing borrows a
+  // neighbour's. A body whose Hindi name we cannot vouch for (see
+  // up-body-names.ts) carries the English name alone.
+  if (isUpBody(name)) {
+    const hi = hindiBodyName(name);
+    return {
+      tamil: null,
+      english: name,
+      topStrip: true,
+      bottomStrip: true,
+      leftLogo: null,
+      centreLogo: null,
+      logoOnBlue: false,
+      plate: DELHI_GREEN,
+      left: hi ? splitTwo(hi).map((text) => ({ text, font: DEVA })) : undefined,
+      right: hi ? splitTwo(name).map((text) => ({ text, font: LATIN })) : undefined,
     };
   }
 
@@ -586,11 +608,12 @@ export function renderChennaiSign(
     // the real boards print "\u0bae\u0ba3\u0bcd\u0b9f\u0bb2\u0bae\u0bcd : 12" — label then number. fmtZone()
     // returns "Zone 5 (Royapuram)", which behind a "Zone :" label read
     // "Zone : Zone 5 (Royapuram)"; that duplication was on the English
-    // card too. Take the number, and only fall back to the full string
-    // when a pack has no zone number to take.
-    const z = fmtZone(j.zone, lang);
-    const num = /(\d+)/.exec(z);
-    footBits.push(`${t.zone} : ${num ? num[1] : z}`);
+    // card too. Take the number; a pack whose zones have no number gives
+    // the name alone — the fallback used to be the full string, and a
+    // Delhi board read "Zone : Zone Central".
+    const z = fmtZoneValue(j.zone, lang);
+    const num = /^(\d+)/.exec(z);
+    if (z) footBits.push(`${t.zone} : ${num ? num[1] : z}`);
   }
   const pin = pincodeOf(data);
   if (pin) footBits.push(`${t.pincode} : ${pin}`);
